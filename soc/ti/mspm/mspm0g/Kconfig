@@ -19,3 +19,12 @@ config SOC_SERIES_MSPM0G
 	select CLOCK_CONTROL
 	select SOC_EARLY_INIT_HOOK
 	select CPU_HAS_ICACHE
+
+config MSPM0_SRAM_PARITY_INIT
+	bool "Clear SRAM at reset to initialize parity"
+	depends on SOC_MSPM0G3507 && !PM_S2RAM && XIP
+	select SOC_EARLY_RESET_HOOK
+	help
+	  Write every word of the parity-checked SRAM before the first stack
+	  access. This clears all contents, including .noinit and retained
+	  data, on every reset. Only enable for standalone flash images.
